@@ -1,0 +1,284 @@
+/* Header fijo simple: fondo plano y línea inferior. */
+.hd {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+}
+
+.hd-bar {
+  background: var(--ux-page);
+  border-bottom: 1px solid var(--ux-line);
+}
+
+.hd-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--hd-h);
+}
+
+.hd-logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.hd-logo img {
+  height: 30px;
+  width: auto;
+}
+
+.hd-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.hd-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ux-ink-2);
+  transition: color 0.2s;
+}
+
+.hd-link:hover {
+  color: var(--ux-ink);
+}
+
+.hd-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.hd-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ux-ink-2);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hd-icon:hover {
+  background: var(--ux-surface-2);
+  color: var(--ux-ink);
+}
+
+.hd-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hd-ig {
+  color: var(--ux-accent-text);
+}
+
+/* Interruptor de tema (mecánica de #219) */
+.hd-tema-ic {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.hd-tema-ic svg {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s var(--ux-ease), opacity 0.2s;
+}
+
+.hd-sol {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.hd-luna {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.55);
+}
+
+:root[data-theme='dark'] .hd-sol {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.55);
+}
+
+:root[data-theme='dark'] .hd-luna {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.hd-wa svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Hamburguesa */
+.hd-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ux-ink);
+}
+
+.hd-burger:hover {
+  background: var(--ux-surface-2);
+}
+
+.hd-burger span {
+  position: relative;
+  display: block;
+  width: 17px;
+  height: 13px;
+}
+
+.hd-burger i {
+  position: absolute;
+  left: 0;
+  width: 17px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.25s var(--ux-ease), opacity 0.2s, top 0.25s;
+}
+
+.hd-burger i:nth-child(1) {
+  top: 0;
+}
+
+.hd-burger i:nth-child(2) {
+  top: 5.5px;
+}
+
+.hd-burger i:nth-child(3) {
+  top: 11px;
+}
+
+.hd-burger[aria-expanded='true'] i:nth-child(1) {
+  top: 5.5px;
+  transform: rotate(45deg);
+}
+
+.hd-burger[aria-expanded='true'] i:nth-child(2) {
+  opacity: 0;
+}
+
+.hd-burger[aria-expanded='true'] i:nth-child(3) {
+  top: 5.5px;
+  transform: rotate(-45deg);
+}
+
+/* Menú móvil */
+.hd-menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--hd-h);
+  bottom: 0;
+  z-index: 1;
+  display: none;
+  background: var(--ux-page);
+  border-top: 1px solid var(--ux-line);
+  opacity: 0;
+  visibility: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.hd-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s, visibility 0s;
+}
+
+.hd-menu-in {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 16px 20px 28px;
+}
+
+.hd-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hd-menu-list a {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-bottom: 1px solid var(--ux-line);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ux-ink);
+}
+
+.hd-menu-list a:hover {
+  color: var(--ux-accent-text);
+}
+
+.hd-menu-foot {
+  margin-top: auto;
+  padding-top: 28px;
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .hd-wa span {
+    display: none;
+  }
+
+  .hd-wa {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .hd-wa svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --hd-h: 60px;
+  }
+
+  .hd-nav,
+  .hd-ig {
+    display: none;
+  }
+
+  .hd-actions {
+    margin-left: auto;
+  }
+
+  .hd-burger {
+    display: grid;
+  }
+
+  .hd-menu {
+    display: block;
+  }
+
+  .hd-logo img {
+    height: 26px;
+  }
+}

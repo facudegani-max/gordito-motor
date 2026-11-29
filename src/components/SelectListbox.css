@@ -1,0 +1,131 @@
+.pick {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.pick-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--ux-line);
+  border-radius: 9px;
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  text-align: left;
+  transition: border-color 0.2s;
+}
+
+.pick-btn:hover {
+  border-color: var(--ux-ink-3);
+}
+
+.pick-btn:focus-visible,
+.pick.is-open .pick-btn {
+  outline: 0;
+  border-color: var(--ux-ink-3);
+  box-shadow: 0 0 0 2px var(--ux-accent-soft);
+}
+
+.pick-v {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-v b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pick-car {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--ux-ink-3);
+  transition: transform 0.2s;
+}
+
+.pick-btn[aria-expanded='true'] .pick-car {
+  transform: rotate(180deg);
+}
+
+.pick-list {
+  position: absolute;
+  z-index: 45;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  min-width: 180px;
+  max-height: 288px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ux-line-2);
+  border-radius: 10px;
+  background: var(--ux-surface);
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0s 0.15s;
+}
+
+.pick-list.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s, visibility 0s;
+}
+
+.pick-o {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.pick-o[aria-selected='true'] {
+  background: var(--ux-surface-2);
+}
+
+.pick-o[data-active='true'] {
+  background: var(--ux-surface-2);
+}
+
+.pick-o:hover {
+  background: var(--ux-surface-2);
+}
+
+.pick-o-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-ck {
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+  flex: none;
+  color: var(--ux-accent-text);
+  opacity: 0;
+}
+
+.pick-o[aria-selected='true'] .pick-ck {
+  opacity: 1;
+}

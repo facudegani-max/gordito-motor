@@ -1,0 +1,67 @@
+.vcard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--ux-line);
+  border-radius: var(--radius-card);
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.vcard:hover {
+  border-color: var(--ux-ink-3);
+}
+
+.vcard-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ux-surface-2);
+  border-bottom: 1px solid var(--ux-line);
+}
+
+.vcard-body {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px 15px;
+}
+
+.vcard-brand {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ux-ink-3);
+}
+
+.vcard-model {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.vcard-meta {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ux-ink-2);
+}
+
+.vcard-price {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ux-ink);
+}

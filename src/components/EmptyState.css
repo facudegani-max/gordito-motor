@@ -1,0 +1,40 @@
+/* Estado vacío simple, basado en Lucian #092. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(44px, 7vw, 72px) 20px;
+  border: 1px solid var(--ux-line);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.empty-sub {
+  max-width: 42ch;
+  font-size: 14px;
+  color: var(--ux-ink-2);
+}
+
+.empty-reset {
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ux-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.empty-reset:hover {
+  color: var(--ux-accent-text);
+}
