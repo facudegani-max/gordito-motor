@@ -106,6 +106,8 @@ VITE_API_URL=https://script.google.com/macros/s/XXXX/exec
 VITE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/XXXX/edit?gid=0
 VITE_WHATSAPP_NUMBER=5493510000000
 ```
+Opcionales: `VITE_INSTAGRAM_URL`, `VITE_TIKTOK_URL`, y `VITE_DIRECCION` / `VITE_TELEFONO` (se muestran al lado del logo).
+
 `VITE_API_URL` hace que los cambios se vean al instante; `VITE_SHEET_CSV_URL` queda como respaldo si el Apps Script no responde. Con una sola de las dos alcanza para el catálogo, pero el panel necesita `VITE_API_URL`.
 > El número va con código de país y área, sin `+` ni espacios.
 

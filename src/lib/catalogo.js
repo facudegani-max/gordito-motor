@@ -13,6 +13,19 @@ export const API_URL = String(import.meta.env.VITE_API_URL || '').trim()
 export const INSTAGRAM =
   import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/gorditoautomotores/'
 
+/** Dirección y teléfono que se muestran en el encabezado (vacíos = no se muestran). */
+export const DIRECCION = String(import.meta.env.VITE_DIRECCION || '').trim()
+export const TELEFONO = String(import.meta.env.VITE_TELEFONO || '').trim()
+
+export function enlaceMapa() {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIRECCION)}`
+}
+
+export function enlaceTelefono() {
+  const digitos = TELEFONO.replace(/[^\d+]/g, '')
+  return `tel:${digitos}`
+}
+
 export const TIKTOK =
   import.meta.env.VITE_TIKTOK_URL || 'https://www.tiktok.com/@gorditoautomotors'
 

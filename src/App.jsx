@@ -1,12 +1,10 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useCatalogo } from './hooks/useCatalogo'
-import { useTema } from './hooks/useTema'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Catalogo } from './components/Catalogo'
 import { VehicleDetail } from './components/VehicleDetail'
-import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './components/icons'
-import { enlaceWhatsApp, INSTAGRAM, normalizarTexto, TIKTOK } from './lib/catalogo'
+import { normalizarTexto } from './lib/catalogo'
 
 const ORDENES = [
   { valor: 'recientes', etiqueta: 'Más recientes' },
@@ -19,7 +17,6 @@ const ORDENES = [
 const ORDEN_MONEDA = { ARS: 0, USD: 1 }
 
 export function App() {
-  const { tema, alternar } = useTema()
   const { vehiculos: todos, cargando, error, actualizando, recargar } = useCatalogo()
 
   const [tipo, setTipo] = useState('todos')
@@ -115,27 +112,15 @@ export function App() {
     [filtrados, unidadAbierta],
   )
 
-  const irATipo = useCallback((nuevoTipo) => {
-    setTipo(nuevoTipo)
-    setMarca('')
-    setBusqueda('')
-    setOrden('recientes')
-  }, [])
-
   return (
     <>
       <a className="skip-link" href="#catalogo">
         Saltar al catálogo
       </a>
 
-      <Header tema={tema} alternarTema={alternar} onTipo={irATipo} />
+      <Header />
 
-      <Hero
-        onVerCatalogo={() => {
-          irATipo('todos')
-          document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })
-        }}
-      />
+      <Hero />
 
       <Catalogo
         vehiculos={filtrados}
@@ -160,7 +145,7 @@ export function App() {
         onAbrirUnidad={abrirUnidad}
       />
 
-      <Contacto />
+      <Pie />
 
       {unidadAbierta && (
         <VehicleDetail
@@ -174,51 +159,14 @@ export function App() {
   )
 }
 
-function Contacto() {
+function Pie() {
   return (
-    <section id="contacto" className="contacto">
-      <div className="container contacto-in">
-        <div className="contacto-copy">
-          <h2>¿Buscás una unidad?</h2>
-          <p>Escribinos y te respondemos directo por WhatsApp.</p>
-        </div>
-
-        <div className="contacto-actions">
-          <a
-            className="btn btn-wa"
-            href={enlaceWhatsApp()}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <WhatsAppIcon />
-            WhatsApp
-          </a>
-          <a
-            className="btn btn-ghost"
-            href={INSTAGRAM}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <InstagramIcon />
-            Instagram
-          </a>
-          <a
-            className="btn btn-ghost"
-            href={TIKTOK}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <TikTokIcon />
-            TikTok
-          </a>
-        </div>
-      </div>
-
-      <div className="container contacto-foot">
+    <footer className="pie">
+      <div className="container pie-in">
         <span>© {new Date().getFullYear()} Gordito Motors</span>
         <a href="#inicio">Volver arriba</a>
       </div>
-    </section>
+    </footer>
   )
 }
 

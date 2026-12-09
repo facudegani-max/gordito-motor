@@ -4,7 +4,7 @@
   --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui,
     -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --container: 1160px;
-  --hd-h: 68px;
+  --hd-h: 0px;
   --radius-card: 12px;
 }
 
@@ -231,73 +231,21 @@ h4 {
   }
 }
 
-/* Contacto --------------------------------------------------------------- */
-.contacto {
-  padding: clamp(40px, 5vw, 64px) 0 24px;
+/* Pie de página mínimo. */
+.pie {
   border-top: 1px solid var(--ux-line);
+  margin-top: clamp(32px, 6vw, 64px);
 }
 
-.contacto-in {
+.pie-in {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.contacto-copy h2 {
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.contacto-copy p {
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--ux-ink-2);
-}
-
-.contacto-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.contacto-foot {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 40px;
-  padding-top: 16px;
-  border-top: 1px solid var(--ux-line);
-  font-size: 12.5px;
+  padding-block: 20px 28px;
+  font-size: 13px;
   color: var(--ux-ink-3);
 }
 
-.contacto-foot a:hover {
+.pie-in a:hover {
   color: var(--ux-ink);
-}
-
-@media (max-width: 640px) {
-  .contacto-actions {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .contacto-actions .btn {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .skeleton::after {
-    animation: none;
-  }
 }
