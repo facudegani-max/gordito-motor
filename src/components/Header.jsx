@@ -2,8 +2,8 @@
 // Lucian UX/UI Prompt #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#219
 // Lucian UX/UI Prompt #286 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#286
 import { useEffect, useState } from 'react'
-import { enlaceWhatsApp, INSTAGRAM } from '../lib/catalogo'
-import { InstagramIcon, WhatsAppIcon } from './icons'
+import { enlaceWhatsApp, INSTAGRAM, TIKTOK } from '../lib/catalogo'
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './icons'
 import './Header.css'
 
 const ENLACES = [
@@ -88,6 +88,16 @@ export function Header({ tema, alternarTema, onTipo }) {
               title="Instagram"
             >
               <InstagramIcon />
+            </a>
+            <a
+              className="hd-icon hd-ig"
+              href={TIKTOK}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="TikTok de Gordito Motors"
+              title="TikTok"
+            >
+              <TikTokIcon />
             </a>
 
             <button
@@ -182,6 +192,15 @@ export function Header({ tema, alternarTema, onTipo }) {
             >
               <InstagramIcon />
               Instagram
+            </a>
+            <a
+              className="btn btn-ghost btn-block"
+              href={TIKTOK}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <TikTokIcon />
+              TikTok
             </a>
           </div>
         </div>

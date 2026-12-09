@@ -13,6 +13,9 @@ export const API_URL = String(import.meta.env.VITE_API_URL || '').trim()
 export const INSTAGRAM =
   import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/gorditoautomotores/'
 
+export const TIKTOK =
+  import.meta.env.VITE_TIKTOK_URL || 'https://www.tiktok.com/@gorditoautomotors'
+
 const limpiar = (valor) =>
   String(valor ?? '')
     .replace(/\uFEFF/g, '')

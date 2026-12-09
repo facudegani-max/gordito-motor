@@ -5,8 +5,8 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Catalogo } from './components/Catalogo'
 import { VehicleDetail } from './components/VehicleDetail'
-import { InstagramIcon, WhatsAppIcon } from './components/icons'
-import { enlaceWhatsApp, INSTAGRAM, normalizarTexto } from './lib/catalogo'
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './components/icons'
+import { enlaceWhatsApp, INSTAGRAM, normalizarTexto, TIKTOK } from './lib/catalogo'
 
 const ORDENES = [
   { valor: 'recientes', etiqueta: 'Más recientes' },
@@ -201,6 +201,15 @@ function Contacto() {
           >
             <InstagramIcon />
             Instagram
+          </a>
+          <a
+            className="btn btn-ghost"
+            href={TIKTOK}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <TikTokIcon />
+            TikTok
           </a>
         </div>
       </div>
