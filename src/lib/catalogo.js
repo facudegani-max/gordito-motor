@@ -26,6 +26,23 @@ export function enlaceTelefono() {
   return `tel:${digitos}`
 }
 
+/** Datos de contacto del pie de página. */
+export const CONTACTO = {
+  correo: 'gorditoautomotores@gmail.com',
+  telefono: '351 756-7832',
+  telefonoEnlace: 'tel:+543517567832',
+  direccion: 'Avda. Monseñor Pablo Cabrera 2138',
+  zona: 'Villa Cabrera, Córdoba Capital',
+}
+
+const DIRECCION_MAPA = `${CONTACTO.direccion}, ${CONTACTO.zona}, Argentina`
+
+/** Mapa incrustado (no necesita clave de Google). */
+export const MAPA_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(DIRECCION_MAPA)}&z=16&output=embed`
+
+/** Abre Google Maps (o la app en el celular) con el recorrido hasta el local. */
+export const MAPA_COMO_LLEGAR = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DIRECCION_MAPA)}`
+
 export const TIKTOK =
   import.meta.env.VITE_TIKTOK_URL || 'https://www.tiktok.com/@gorditoautomotors'
 

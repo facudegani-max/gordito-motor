@@ -4,7 +4,8 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Catalogo } from './components/Catalogo'
 import { VehicleDetail } from './components/VehicleDetail'
-import { normalizarTexto } from './lib/catalogo'
+import { Mail, MapPin, Navigation, Phone } from 'lucide-react'
+import { CONTACTO, MAPA_COMO_LLEGAR, MAPA_EMBED, normalizarTexto } from './lib/catalogo'
 
 const ORDENES = [
   { valor: 'recientes', etiqueta: 'Más recientes' },
@@ -161,7 +162,53 @@ export function App() {
 
 function Pie() {
   return (
-    <footer className="pie">
+    <footer className="pie" id="contacto">
+      <div className="container pie-grid">
+        <div className="pie-datos">
+          <h2>Contacto</h2>
+          <ul>
+            <li>
+              <MapPin aria-hidden="true" />
+              <a href={MAPA_COMO_LLEGAR} target="_blank" rel="noreferrer">
+                {CONTACTO.direccion}
+                <small>{CONTACTO.zona}</small>
+              </a>
+            </li>
+            <li>
+              <Phone aria-hidden="true" />
+              <a href={CONTACTO.telefonoEnlace}>{CONTACTO.telefono}</a>
+            </li>
+            <li>
+              <Mail aria-hidden="true" />
+              <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="pie-mapa">
+          <iframe
+            title={`Mapa: ${CONTACTO.direccion}, ${CONTACTO.zona}`}
+            src={MAPA_EMBED}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            tabIndex={-1}
+          />
+          {/* Capa encima del mapa: al tocarlo se abre Google Maps con el recorrido. */}
+          <a
+            className="pie-mapa-link"
+            href={MAPA_COMO_LLEGAR}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Cómo llegar: abrir en Google Maps"
+          >
+            <span>
+              <Navigation aria-hidden="true" />
+              Cómo llegar
+            </span>
+          </a>
+        </div>
+      </div>
+
       <div className="container pie-in">
         <span>© {new Date().getFullYear()} Gordito Motors</span>
         <a href="#inicio">Volver arriba</a>
